@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard RS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-rs">
+
+<div class="overlay"></div>
+
+<div class="layout">
+
+<div class="sidebar">
+    <h2>🏥 RS USG</h2>
+    <ul>
+        <li onclick="showPage('dashboard')">📊 Dashboard</li>
+        <li onclick="showPage('pendaftaran')">📝 Pendaftaran</li>
+        <li onclick="showPage('antrian')">📢 Antrian</li>
+        <li onclick="showPage('dokter')">👨‍⚕️ Pemeriksaan</li>
+        <li onclick="showPage('rekap')">📋 Rekap</li>
+        <li onclick="logout()">🚪 Logout</li>
+    </ul>
+</div>
+
+<div class="content">
+
+<div id="dashboard" class="page">
+    <h2>Dashboard</h2>
+    <div class="cards">
+        <div class="card blue">Total: <span id="total">0</span></div>
+        <div class="card green">Ringan: <span id="ringan">0</span></div>
+        <div class="card red">Sedang: <span id="sedang">0</span></div>
+        <div class="card orange">Darurat: <span id="darurat">0</span></div>
+    </div>
+</div>
+
+<div id="pendaftaran" class="page hidden">
+    <h2>Pendaftaran</h2>
+    <form id="formDaftar">
+        <input type="text" id="nik" placeholder="NIK" required>
+        <input type="text" id="nama" placeholder="Nama" required>
+        <input type="date" id="tgl" required>
+        <input type="number" id="umur" placeholder="Umur" readonly>
+        <input type="text" id="alamat" placeholder="Alamat">
+        <input type="number" id="suhu" placeholder="Suhu">
+        <input type="number" id="tensi" placeholder="Tensi">
+
+        <select id="kriteria">
+            <option>Ringan</option>
+            <option>Sedang</option>
+            <option>Darurat</option>
+        </select>
+
+        <button type="submit">Daftar</button>
+    </form>
+</div>
+
+<div id="antrian" class="page hidden">
+    <h2>Antrian</h2>
+    <button onclick="panggil()">Panggil</button>
+    <h3 id="panggilan"></h3>
+    <ul id="listAntrian"></ul>
+</div>
+
+<div id="dokter" class="page hidden">
+    <h2>Pemeriksaan</h2>
+    <input type="text" id="diagnosa" placeholder="Diagnosa">
+    <input type="text" id="resep" placeholder="Resep">
+    <button onclick="selesaiPeriksa()">Selesai</button>
+</div>
+
+<div id="rekap" class="page hidden">
+    <h2>Rekap</h2>
+    <div id="rekapContainer"></div>
+</div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
